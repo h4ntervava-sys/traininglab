@@ -1,0 +1,10 @@
+{
+  "name": "H4nter Training Lab",
+  "short_name": "H4nter Lab",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#09111f",
+  "theme_color": "#09111f",
+  "description": "Rotina de treino para Fortnite com presets, historico, timer, personalizacao e criador de blocos.",
+  "icons": []
+}

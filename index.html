@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#09111f">
+  <meta name="description" content="H4nter Training Lab organiza rotinas de treino de Fortnite com sessao guiada, historico e controle de desempenho.">
+  <title>H4nter Training Lab</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <div class="app-layout">
+      <aside class="sidebar-nav">
+        <div class="sidebar-nav__brand">
+          <div class="brand-lockup">
+            <span class="brand-mark" id="brand-mark">H</span>
+            <div>
+              <strong id="brand-name">H4nter Training Lab</strong>
+              <small id="brand-subtitle">Training planner for Fortnite players</small>
+            </div>
+          </div>
+        </div>
+
+        <nav class="sidebar-menu">
+          <a href="#overview" class="sidebar-link sidebar-link--active">Overview</a>
+          <a href="#routine" class="sidebar-link">Routine</a>
+          <a href="#studio" class="sidebar-link">Studio</a>
+          <a href="#history" class="sidebar-link">History</a>
+        </nav>
+
+        <div class="sidebar-nav__actions">
+          <button id="start-routine" class="button button--primary button--full">Iniciar sessao</button>
+          <button id="focus-mode" class="button button--ghost button--full">Modo foco</button>
+          <button id="reset-data" class="button button--ghost button--full">Limpar progresso</button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="hero" id="overview">
+          <div class="hero__copy">
+            <p class="eyebrow" id="hero-eyebrow">H4nter Training Lab</p>
+            <h1 id="hero-title">Treino estruturado para evoluir com consistencia.</h1>
+            <p class="hero__text" id="hero-description">
+              Organize sua rotina, acompanhe o desempenho e registre cada sessao em uma interface mais limpa, objetiva e pronta para publicacao.
+            </p>
+          </div>
+
+          <div class="hero__stats">
+            <article class="stat-card">
+              <span class="stat-card__label">Sessoes feitas</span>
+              <strong id="sessions-count">0</strong>
+            </article>
+            <article class="stat-card">
+              <span class="stat-card__label">Tempo treinado</span>
+              <strong id="trained-time">0 min</strong>
+            </article>
+            <article class="stat-card">
+              <span class="stat-card__label">Streak</span>
+              <strong id="streak-count">0 dias</strong>
+            </article>
+            <article class="stat-card">
+              <span class="stat-card__label">Preset ativo</span>
+              <strong id="active-preset-label">Arena Ready</strong>
+            </article>
+          </div>
+        </header>
+
+        <section class="dashboard">
+          <section class="stack">
+            <article class="panel panel--compact" id="presets">
+              <div class="panel__header">
+                <div>
+                  <p class="panel__eyebrow">Presets</p>
+                  <h2>Escolha o estilo do treino</h2>
+                </div>
+                <div class="pill" id="total-time-pill">36 min totais</div>
+              </div>
+              <div id="preset-grid" class="preset-grid"></div>
+            </article>
+
+            <article class="panel panel--compact" id="routine">
+              <div class="panel__header">
+                <div>
+                  <p class="panel__eyebrow">Rotina ativa</p>
+                  <h2>Sequencia dos blocos</h2>
+                </div>
+                <div class="pill" id="progress-pill">1 / 4 blocos</div>
+              </div>
+              <div id="routine-list" class="routine-list"></div>
+            </article>
+
+            <article class="panel panel--compact" id="studio">
+              <div class="panel__header">
+                <div>
+                  <p class="panel__eyebrow">Studio</p>
+                  <h2>Personalizacao e construcao</h2>
+                </div>
+              </div>
+              <div class="studio-stack">
+                <details class="collapsible" open>
+                  <summary class="collapsible__summary">
+                    <div>
+                      <strong>Identidade visual</strong>
+                      <span>Ajuste nome, texto e cor principal</span>
+                    </div>
+                  </summary>
+                  <form id="customization-form" class="builder-form collapsible__content">
+                    <label class="field">
+                      <span>Nome do app</span>
+                      <input id="custom-app-name" type="text" maxlength="42" placeholder="H4nter Training Lab">
+                    </label>
+
+                    <label class="field">
+                      <span>Subtitulo</span>
+                      <input id="custom-subtitle" type="text" maxlength="60" placeholder="Training planner for Fortnite players">
+                    </label>
+
+                    <label class="field">
+                      <span>Cor principal</span>
+                      <input id="custom-accent" type="color" value="#7dd3c7">
+                    </label>
+
+                    <label class="field field--wide">
+                      <span>Titulo principal</span>
+                      <input id="custom-hero-title" type="text" maxlength="90" placeholder="Treino estruturado para evoluir com consistencia.">
+                    </label>
+
+                    <label class="field field--wide">
+                      <span>Descricao principal</span>
+                      <textarea id="custom-hero-description" rows="3" maxlength="180" placeholder="Explique rapidamente a proposta do produto."></textarea>
+                    </label>
+
+                    <div class="builder-actions">
+                      <button type="submit" class="button button--primary">Salvar personalizacao</button>
+                      <button type="button" id="reset-customization" class="button button--ghost">Restaurar identidade</button>
+                    </div>
+                  </form>
+                </details>
+
+                <details class="collapsible">
+                  <summary class="collapsible__summary">
+                    <div>
+                      <strong>Adicionar bloco</strong>
+                      <span>Monte novos blocos para a rotina</span>
+                    </div>
+                  </summary>
+                  <form id="custom-block-form" class="builder-form collapsible__content">
+                    <label class="field">
+                      <span>Nome do bloco</span>
+                      <input id="block-title" type="text" maxlength="40" placeholder="Ex: Box fight clutch">
+                    </label>
+
+                    <label class="field">
+                      <span>Categoria</span>
+                      <select id="block-tag">
+                        <option value="Aim">Aim</option>
+                        <option value="Edit">Edit</option>
+                        <option value="Build">Build</option>
+                        <option value="Fight">Fight</option>
+                        <option value="Mental">Mental</option>
+                      </select>
+                    </label>
+
+                    <label class="field">
+                      <span>Duracao</span>
+                      <select id="block-duration">
+                        <option value="300">5 min</option>
+                        <option value="480">8 min</option>
+                        <option value="600" selected>10 min</option>
+                        <option value="720">12 min</option>
+                        <option value="900">15 min</option>
+                      </select>
+                    </label>
+
+                    <label class="field field--wide">
+                      <span>Objetivo</span>
+                      <input id="block-goal" type="text" maxlength="70" placeholder="Ex: acelerar right hand peek">
+                    </label>
+
+                    <label class="field field--wide">
+                      <span>Descricao</span>
+                      <textarea id="block-description" rows="3" maxlength="140" placeholder="O que exatamente voce quer praticar aqui."></textarea>
+                    </label>
+
+                    <div class="builder-actions">
+                      <button type="submit" class="button button--primary">Adicionar bloco</button>
+                      <button type="button" id="restore-preset" class="button button--ghost">Restaurar preset</button>
+                    </div>
+                  </form>
+                </details>
+              </div>
+            </article>
+          </section>
+
+          <aside class="sidebar">
+            <article class="panel panel--timer">
+              <p class="panel__eyebrow">Controle da sessao</p>
+              <div class="timer-ring">
+                <div class="timer-ring__inner">
+                  <span id="timer-label">Warmup inicial</span>
+                  <strong id="timer-display">08:00</strong>
+                  <small id="timer-phase">Preparacao</small>
+                </div>
+              </div>
+              <div class="timer-actions">
+                <button id="toggle-timer" class="button button--primary">Pausar</button>
+                <button id="skip-block" class="button button--ghost">Pular</button>
+              </div>
+            </article>
+
+            <article class="panel panel--notes">
+              <p class="panel__eyebrow">Foco do bloco</p>
+              <h3 id="goal-title">Ajustar a mao e a movimentacao</h3>
+              <p id="goal-text">Use movimentos simples, trabalhe consistencia e evite acelerar demais nos primeiros minutos.</p>
+              <div class="mini-stats">
+                <div>
+                  <span>Energia</span>
+                  <strong id="energy-level">Alta</strong>
+                </div>
+                <div>
+                  <span>Bloco atual</span>
+                  <strong id="current-block-name">Warmup inicial</strong>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel panel--session">
+              <div class="panel__header">
+                <div>
+                  <p class="panel__eyebrow">Apos a sessao</p>
+                  <h3>Registrar resultado</h3>
+                </div>
+              </div>
+
+              <form id="session-form" class="session-form">
+                <label class="field">
+                  <span>Nota do treino</span>
+                  <input id="session-score" type="range" min="1" max="10" value="8">
+                </label>
+                <div class="score-row">
+                  <strong id="session-score-label">8/10</strong>
+                  <span>Como foi sua sessao hoje</span>
+                </div>
+
+                <label class="field field--wide">
+                  <span>Observacao</span>
+                  <textarea id="session-note" rows="3" maxlength="160" placeholder="Ex: mira boa, mas perdi consistencia nas edits."></textarea>
+                </label>
+
+                <button type="submit" class="button button--primary button--full">Salvar no historico</button>
+              </form>
+            </article>
+
+            <article class="panel panel--history" id="history">
+              <div class="panel__header">
+                <div>
+                  <p class="panel__eyebrow">Historico</p>
+                  <h3>Ultimas sessoes</h3>
+                </div>
+              </div>
+              <div id="history-list" class="history-list"></div>
+            </article>
+          </aside>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
